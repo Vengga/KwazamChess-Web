@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kwazam Chess - Play Online</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Java MVC project rebuilt as a browser game</p>
+        <h1>Kwazam Chess</h1>
+        <p class="subtitle">A playable 5x8 strategy board game with custom pieces, turn-based movement, Sau capture win condition, live move guide, score tracking, and Tor/Xor transformations.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="newGameBtn">New Game</button>
+        <button id="flipBtn" class="secondary">Flip Board</button>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div class="board-card">
+        <div class="board-header">
+          <div>
+            <p class="label">Current turn</p>
+            <strong id="miniStatus">Blue to move</strong>
+          </div>
+          <div>
+            <p class="label">Selected piece</p>
+            <strong id="selectedInfo">None</strong>
+          </div>
+        </div>
+        <div id="board" class="board" aria-label="Kwazam Chess board"></div>
+      </div>
+
+      <aside class="panel">
+        <div class="status-card status-highlight">
+          <h2>Game Status</h2>
+          <p id="status">Blue to move</p>
+          <p id="turnInfo">Full turns completed: 0</p>
+          <div class="score-grid">
+            <div>
+              <span>Blue score</span>
+              <strong id="blueScore">0</strong>
+            </div>
+            <div>
+              <span>Red score</span>
+              <strong id="redScore">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <details class="status-card" open>
+          <summary>Instructions</summary>
+          <ol class="compact-list">
+            <li>Blue starts first.</li>
+            <li>Click your piece to see legal moves.</li>
+            <li>Click a highlighted square to move or capture.</li>
+            <li>Capture the opponent's Sau to win instantly.</li>
+            <li>Ram reverses direction when it reaches the final row.</li>
+            <li>After every 2 full turns, all Tor pieces transform into Xor pieces and all Xor pieces transform into Tor pieces.</li>
+          </ol>
+        </details>
+
+        <details class="status-card" open>
+          <summary>Piece Moves</summary>
+          <div class="move-table">
+            <div><strong>Ram</strong><span>Moves 1 step forward only. Turns around at the board end.</span></div>
+            <div><strong>Biz</strong><span>Moves in a 3x2 L-shape. Can jump over pieces.</span></div>
+            <div><strong>Tor</strong><span>Moves any distance vertically or horizontally. Cannot jump.</span></div>
+            <div><strong>Xor</strong><span>Moves any distance diagonally. Cannot jump.</span></div>
+            <div><strong>Sau</strong><span>Moves 1 step in any direction. Capture it to win.</span></div>
+          </div>
+        </details>
+
+        <details class="status-card" open>
+          <summary>Points</summary>
+          <p class="small-note">Points are for score tracking only. The actual win condition is capturing the Sau.</p>
+          <div class="points-table">
+            <span>Ram</span><strong>1</strong>
+            <span>Biz</span><strong>3</strong>
+            <span>Tor</span><strong>5</strong>
+            <span>Xor</span><strong>5</strong>
+            <span>Sau</span><strong>Game win</strong>
+          </div>
+        </details>
+
+        <div class="status-card">
+          <h2>Legal Moves</h2>
+          <p id="legalMoveInfo">Select a piece to view available moves.</p>
+        </div>
+
+        <div class="status-card">
+          <h2>Move History</h2>
+          <ol id="history" class="history"></ol>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
